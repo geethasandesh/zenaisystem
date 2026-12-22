@@ -1,13 +1,24 @@
-export default function PageHero({ image, alt, eyebrow, title, text, children }) {
+import ParallaxMedia from "./ParallaxMedia";
+import Reveal from "./Reveal";
+
+export default function PageHero({ image, alt, eyebrow, title, accent, text, children }) {
   return (
-    <section className="photo-hero flex min-h-[62vh] items-end pb-16 pt-32 text-white">
-      <img src={image} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
-      <div className="container-page relative z-10">
-        {eyebrow ? <span className="pill">{eyebrow}</span> : null}
-        <h1 className="display mt-6 max-w-4xl text-4xl text-white md:text-6xl">{title}</h1>
-        {text ? <p className="mt-5 max-w-2xl text-lg text-slate-200">{text}</p> : null}
-        {children}
+    <section className="page-hero">
+      <div className="container-page">
+        <Reveal>
+          {eyebrow ? <span className="pill">{eyebrow}</span> : null}
+          <h1 className="display mx-auto mt-6 max-w-4xl text-5xl md:text-7xl">
+            {title} {accent ? <span className="serif">{accent}</span> : null}
+          </h1>
+          {text ? <p className="mx-auto mt-5 max-w-2xl text-lg text-[#666]">{text}</p> : null}
+          {children}
+        </Reveal>
       </div>
+      {image ? (
+        <div className="hero-media mt-10">
+          <ParallaxMedia src={image} alt={alt} className="h-full" speed={0.22} />
+        </div>
+      ) : null}
     </section>
   );
 }

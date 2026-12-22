@@ -230,6 +230,29 @@ export const services = [
   },
 ];
 
+export const faqs = [
+  {
+    q: "How does an engagement start?",
+    a: "Share the outcome you need. We respond with a practical next step, then frame scope, constraints, and a delivery rhythm with your team.",
+  },
+  {
+    q: "Which service lines can we combine?",
+    a: "Consulting, staffing, training, IT solutions, and visa sponsorship can be combined around one program so strategy, people, and platforms stay aligned.",
+  },
+  {
+    q: "Do you work with our existing teams?",
+    a: "Yes. Pods embed with your staff, share playbooks, and transfer practices so your organization can keep running the work after launch.",
+  },
+  {
+    q: "How do you handle AI guardrails?",
+    a: "Responsible intelligence is part of delivery: data governance, explainability, and operating controls are designed with the product, not added later.",
+  },
+  {
+    q: "Where can we see product details?",
+    a: "Product and accelerator details are shared on request. Use the contact form and we will walk through the option that fits your brief.",
+  },
+];
+
 export const industries = [
   {
     title: "Banking & Financial Services",

@@ -1,5 +1,7 @@
 import CTA from "../components/CTA";
 import PageHero from "../components/PageHero";
+import ParallaxMedia from "../components/ParallaxMedia";
+import Reveal from "../components/Reveal";
 import { brand, pageImages } from "../data";
 
 const principles = [
@@ -18,16 +20,27 @@ export default function About() {
         image={pageImages.about.src}
         alt={pageImages.about.alt}
         eyebrow="About"
-        title={`About ${brand.name}`}
+        title="About"
+        accent={brand.name}
         text="We help enterprises design operating models, products, and platforms that can keep changing after launch."
       />
 
-      <section className="py-20">
+      <section className="py-10">
+        <div className="container-page photo-strip">
+          <ParallaxMedia src={pageImages.studio.src} alt={pageImages.studio.alt} speed={0.14} />
+          <ParallaxMedia src={pageImages.code.src} alt={pageImages.code.alt} speed={0.2} />
+          <ParallaxMedia src={pageImages.developer.src} alt={pageImages.developer.alt} speed={0.16} />
+        </div>
+      </section>
+
+      <section className="py-16">
         <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow">Why we exist</p>
-            <h2 className="display mt-3 text-3xl md:text-4xl">Purpose that inspires action</h2>
-            <p className="mt-4 text-slate-600">
+          <Reveal>
+            <span className="pill">Why we exist</span>
+            <h2 className="display mt-5 text-4xl md:text-5xl">
+              Purpose that <span className="serif">inspires action</span>
+            </h2>
+            <p className="mt-4 text-[#666]">
               Beyond software, we build operating models where teams, systems, and data work in sync.
             </p>
             <div className="mt-8 grid gap-4">
@@ -38,33 +51,32 @@ export default function About() {
               ].map(([title, text]) => (
                 <div key={title} className="card p-5">
                   <h3 className="text-xl font-semibold">{title}</h3>
-                  <p className="mt-2 text-slate-600">{text}</p>
+                  <p className="mt-2 text-[#666]">{text}</p>
                 </div>
               ))}
             </div>
-          </div>
-          <div className="media-frame h-[520px]">
-            <img src={pageImages.code.src} alt={pageImages.code.alt} />
-          </div>
+          </Reveal>
+          <Reveal delay={1}>
+            <ParallaxMedia src={pageImages.code.src} alt={pageImages.code.alt} className="h-[520px] rounded-[28px]" />
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20">
+      <section className="py-16">
         <div className="container-page">
-          <p className="eyebrow">Core values</p>
-          <h2 className="display mt-3 text-3xl md:text-4xl">Principles that guide every engagement</h2>
+          <Reveal className="text-center">
+            <span className="pill">Core values</span>
+            <h2 className="display mt-5 text-4xl md:text-5xl">
+              Principles that guide <span className="serif">every engagement</span>
+            </h2>
+          </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {principles.map(([title, text], index) => (
-              <div key={title} className="card overflow-hidden">
-                {index === 0 ? (
-                  <img src={pageImages.studio.src} alt={pageImages.studio.alt} className="h-40 w-full object-cover" />
-                ) : null}
-                <div className="p-6">
-                  <p className="text-sm font-bold text-blue-600">0{index + 1}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{text}</p>
-                </div>
-              </div>
+              <Reveal key={title} delay={(index % 3) + 1} className="card p-6">
+                <p className="text-sm font-bold text-[var(--orange)]">0{index + 1}</p>
+                <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm text-[#666]">{text}</p>
+              </Reveal>
             ))}
           </div>
         </div>
