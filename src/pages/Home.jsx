@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import CTA from "../components/CTA";
 import Faq from "../components/Faq";
+import HeroConsult from "../components/HeroConsult";
 import Marquee from "../components/Marquee";
 import Orbit from "../components/Orbit";
 import ParallaxMedia from "../components/ParallaxMedia";
@@ -62,9 +63,7 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
-        <div className="hero-media">
-          <ParallaxMedia src={pageImages.home.src} alt={pageImages.home.alt} className="h-full" speed={0.28} />
-        </div>
+        <HeroConsult />
       </section>
 
       <section className="py-10">

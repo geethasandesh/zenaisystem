@@ -232,6 +232,240 @@ img {
   box-shadow: 0 30px 60px rgba(34, 34, 34, 0.12);
 }
 
+.hero-consult {
+  position: relative;
+  z-index: 2;
+  width: min(1080px, calc(100% - 2rem));
+  margin: 2.5rem auto 0;
+  padding: 1.4rem;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(34, 34, 34, 0.1);
+}
+
+.hero-consult-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.hero-consult-head p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.hero-consult-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.consult-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-height: 280px;
+  padding: 1rem;
+  border: 1px solid rgba(34, 34, 34, 0.08);
+  border-radius: 24px;
+  background: #f7f6f3;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.consult-tile strong {
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+
+.consult-tile span:last-child {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.consult-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--orange);
+}
+
+.consult-tile:hover,
+.consult-tile:focus-visible,
+.consult-tile.is-active {
+  transform: translateY(-10px);
+  background: #fff;
+  border-color: rgba(255, 78, 16, 0.28);
+  box-shadow: 0 18px 36px rgba(34, 34, 34, 0.1);
+  outline: none;
+}
+
+.consult-art {
+  width: 100%;
+  height: 118px;
+}
+
+.consult-path,
+.consult-link,
+.consult-track {
+  fill: none;
+  stroke: rgba(34, 34, 34, 0.18);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.consult-path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+}
+
+.consult-node {
+  fill: #fff;
+  stroke: #222;
+  stroke-width: 2;
+  transition: transform 0.35s ease, fill 0.35s ease, stroke 0.35s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.consult-bar,
+.consult-layer {
+  fill: rgba(34, 34, 34, 0.12);
+  stroke: rgba(34, 34, 34, 0.18);
+  stroke-width: 1.5;
+  transition: transform 0.4s ease, fill 0.4s ease, stroke 0.4s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.consult-pulse {
+  fill: var(--orange);
+  opacity: 0;
+}
+
+.consult-tile.is-active .consult-path,
+.consult-tile:hover .consult-path {
+  animation: drawPath 0.8s ease forwards;
+  stroke: var(--orange);
+}
+
+.consult-tile.is-active .consult-node,
+.consult-tile:hover .consult-node {
+  fill: var(--orange);
+  stroke: var(--orange);
+  animation: nodePop 0.45s ease both;
+}
+
+.consult-tile.is-active .n2,
+.consult-tile:hover .n2 {
+  animation-delay: 0.08s;
+}
+
+.consult-tile.is-active .n3,
+.consult-tile:hover .n3 {
+  animation-delay: 0.16s;
+}
+
+.consult-tile.is-active .n4,
+.consult-tile:hover .n4 {
+  animation-delay: 0.24s;
+}
+
+.consult-tile.is-active .consult-bar,
+.consult-tile:hover .consult-bar {
+  fill: rgba(255, 78, 16, 0.22);
+  animation: barGrow 0.55s ease both;
+}
+
+.consult-tile.is-active .b2,
+.consult-tile:hover .b2 {
+  animation-delay: 0.08s;
+}
+
+.consult-tile.is-active .b3,
+.consult-tile:hover .b3 {
+  animation-delay: 0.16s;
+}
+
+.consult-tile.is-active .consult-link,
+.consult-tile:hover .consult-link {
+  stroke: var(--orange);
+  animation: linkPulse 1.1s ease infinite;
+}
+
+.consult-tile.is-active .consult-layer,
+.consult-tile:hover .consult-layer {
+  fill: rgba(255, 78, 16, 0.16);
+}
+
+.consult-tile.is-active .layer-1,
+.consult-tile:hover .layer-1 {
+  transform: translateY(-10px);
+}
+
+.consult-tile.is-active .layer-3,
+.consult-tile:hover .layer-3 {
+  transform: translateY(10px);
+}
+
+.consult-tile.is-active .consult-track,
+.consult-tile:hover .consult-track {
+  stroke: var(--orange);
+}
+
+.consult-tile.is-active .consult-pulse,
+.consult-tile:hover .consult-pulse {
+  opacity: 1;
+  animation: travel 1.4s ease-in-out infinite;
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nodePop {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0.35);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes linkPulse {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+
+@keyframes travel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(150px);
+  }
+}
+
 .hero-media .parallax-media,
 .work-card .parallax-media {
   height: 100%;
@@ -456,6 +690,14 @@ img {
     height: 280px;
   }
 
+  .hero-consult-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .consult-tile {
+    min-height: 230px;
+  }
+
   .photo-strip {
     grid-auto-flow: row;
     grid-template-columns: 1fr;
@@ -475,10 +717,23 @@ img {
   .reveal,
   .btn,
   .service-tile,
-  .orbit {
+  .orbit,
+  .consult-tile,
+  .consult-path,
+  .consult-node,
+  .consult-bar,
+  .consult-link,
+  .consult-layer,
+  .consult-pulse {
     animation: none !important;
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero-consult-grid {
+    grid-template-columns: 1fr;
   }
 }
